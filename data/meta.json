@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-03 02:57",
+ "updated": "2026-12-03 10:38",
  "slot": "아침",
- "final": true,
- "date": "2026-12-02",
+ "final": false,
+ "date": "2026-12-03",
  "status": {
   "kospi": true,
   "breadth": true,
