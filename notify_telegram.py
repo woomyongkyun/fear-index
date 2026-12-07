@@ -59,7 +59,7 @@ def message():
         lines.append(f"🇰🇷 아줌마 지수 {a['value']:.0f} ({a['band']})")
         lines.append(f"    {a['date'][5:].replace('-', '/')} {a['updated']} 기준"
                      + (f" · 전일 대비 {d:+.1f}" if d is not None else "")
-                     + "  ※ 0=공포, 100=탐욕")
+                    )
     except Exception as e:  # noqa: BLE001
         lines.append(f"🇰🇷 아줌마 지수: 읽기 실패 ({type(e).__name__})")
     return "\n".join(lines)
