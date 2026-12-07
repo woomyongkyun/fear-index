@@ -34,18 +34,22 @@ def ajumma():
     v = d["value"]
     band = ("극공포" if v >= 75 else "공포" if v >= 55 else "평온" if v >= 45
             else "탐욕" if v >= 25 else "극탐욕")
-    return {"value": v, "band": band, "delta": d.get("delta"), "date": d["date"],
+    # CNN과 같은 방향(0=공포, 100=탐욕)으로 뒤집는다. 원본은 100=공포.
+    delta = d.get("delta")
+    return {"value": 100 - v, "band": band, "delta": None if delta is None else -delta,
+            "date": d["date"],
             "updated": d.get("updated", "")}
 
 
 def message():
     now = dt.datetime.now(KST)
-    lines = [f"📊 {now:%m/%d} {'월화수목금토일'[now.weekday()]}요일 {now:%H:%M} 공포지수", ""]
+    lines = [f"📊 {now:%m/%d} {'월화수목금토일'[now.weekday()]}요일 {now:%H:%M} 공포지수",
+             "(둘 다 0에 가까울수록 공포, 100에 가까울수록 탐욕)", ""]
     try:
         c = cnn()
         diff = c["score"] - c["prev"]
         lines.append(f"🇺🇸 CNN 공포·탐욕 {c['score']:.0f} ({c['rating']})")
-        lines.append(f"    전일 {c['prev']:.0f} → {diff:+.0f}  ※ 0=공포, 100=탐욕")
+        lines.append(f"    전일 {c['prev']:.0f} → {diff:+.0f}")
     except Exception as e:  # noqa: BLE001
         lines.append(f"🇺🇸 CNN 공포·탐욕: 읽기 실패 ({type(e).__name__})")
     lines.append("")
@@ -55,7 +59,7 @@ def message():
         lines.append(f"🇰🇷 아줌마 지수 {a['value']:.0f} ({a['band']})")
         lines.append(f"    {a['date'][5:].replace('-', '/')} {a['updated']} 기준"
                      + (f" · 전일 대비 {d:+.1f}" if d is not None else "")
-                     + "  ※ 0=탐욕, 100=공포")
+                     + "  ※ 0=공포, 100=탐욕")
     except Exception as e:  # noqa: BLE001
         lines.append(f"🇰🇷 아줌마 지수: 읽기 실패 ({type(e).__name__})")
     return "\n".join(lines)
