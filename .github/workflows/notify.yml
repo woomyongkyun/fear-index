@@ -1,0 +1,23 @@
+name: 08시 공포지수 텔레그램 전송
+
+on:
+  schedule:
+    - cron: "50 22 * * 0-4"   # 평일 07:50 KST 시작 (GitHub 예약은 보통 몇 분~십여 분 늦게 돈다)
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: 전송
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONIOENCODING: utf-8
+        run: python notify_telegram.py
