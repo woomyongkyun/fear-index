@@ -1,8 +1,8 @@
 name: 08시 공포지수 텔레그램 전송
 
+# GitHub 자체 예약(schedule)은 8~13시간씩 밀려 오후에 도착해서 뺐다.
+# 평일 08:00 KST에 cron-job.org가 GitHub API로 이 작업을 직접 실행시킨다.
 on:
-  schedule:
-    - cron: "50 22 * * 0-4"   # 평일 07:50 KST 시작 (GitHub 예약은 보통 몇 분~십여 분 늦게 돈다)
   workflow_dispatch:
 
 jobs:
