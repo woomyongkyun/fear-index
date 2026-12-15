@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15 07:48",
- "slot": "아침",
- "final": true,
- "date": "2026-12-14",
+ "updated": "2026-12-15 13:10",
+ "slot": "낮",
+ "final": false,
+ "date": "2026-12-15",
  "status": {
   "kospi": true,
-  "breadth": true,
+  "breadth": false,
   "vix": true,
   "fx": true,
   "kofia": false,
@@ -13,6 +13,7 @@
   "flows": true
  },
  "failed": [
+  "breadth",
   "kofia"
  ]
 }
