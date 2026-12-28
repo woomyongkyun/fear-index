@@ -15,7 +15,8 @@ LEVEL = [(80, "공포"), (60, "불안"), (40, "보통"), (20, "잔잔"), (-1, "�
 
 
 def level(score):
-    return next(name for lo, name in LEVEL if score > lo)
+    """score: 0 겁 ~ 100 들뜸 (화면 방향)."""
+    return next(name for lo, name in LEVEL if 100 - score > lo)
 
 
 def fmt_value(key, v):
@@ -35,7 +36,7 @@ def fmt_value(key, v):
 
 def drivers(scores: dict, n=3):
     have = {k: v for k, v in scores.items() if v == v}
-    ranked = sorted(have, key=have.get, reverse=True)
+    ranked = sorted(have, key=have.get)          # 점수가 낮을수록 겁을 키운 지표
     return [NAMES[k] for k in ranked[:n]], [NAMES[k] for k in ranked[-2:][::-1]]
 
 
@@ -55,11 +56,11 @@ def daily(date, value, prev, scores, kospi, kospi_chg):
     up, down = drivers(scores)
     d = value - prev if prev is not None else 0
     move = ("전 거래일과 거의 같아요" if abs(d) < 0.5 else
-            f"전 거래일보다 {abs(d):.0f}점 {'올라 겁이 커졌어요' if d > 0 else '내려 겁이 누그러졌어요'}")
+            f"전 거래일보다 {abs(d):.0f}점 {'올라 겁이 누그러졌어요' if d > 0 else '내려 겁이 커졌어요'}")
     return [
-        f"{date.month}월 {date.day}일 국장 공포지수는 {value:.0f}점, '{b['name']}' 구간이에요. {move}.",
+        f"{date.month}월 {date.day}일 한국증시 공포지수는 {value:.0f}점, '{b['name']}' 구간이에요. {move}.",
         f"이날 코스피는 {kospi:,.2f}로 마감해 하루 사이 {kospi_chg:+.2f}% 움직였어요.",
-        f"수치를 끌어올린 쪽은 {join(up)}{_josa(up[-1], '이었고', '였고')}, "
+        f"겁을 키운 쪽은 {join(up)}{_josa(up[-1], '이었고', '였고')}, "
         f"{join(down)}{_josa(down[-1], '은', '는')} 비교적 잔잔했어요.",
         MOOD[b["key"]][1],
     ]
@@ -70,14 +71,14 @@ def period(label, days, kospi_ret, score_change):
     vals = [v for _d, v in days]
     first, last = vals[0], vals[-1]
     avg = sum(vals) / len(vals)
-    hi = max(days, key=lambda x: x[1])
-    lo = min(days, key=lambda x: x[1])
+    hi = min(days, key=lambda x: x[1])          # 가장 겁이 컸던 날 = 가장 낮은 날
+    lo = max(days, key=lambda x: x[1])
     b = band_of(last)
     trend = ("거의 제자리였어요" if abs(last - first) < 2 else
-             f"{abs(last - first):.0f}점 {'올랐어요(겁이 커짐)' if last > first else '내렸어요(겁이 줄어듦)'}")
+             f"{abs(last - first):.0f}점 {'올랐어요(겁이 줄어듦)' if last > first else '내렸어요(겁이 커짐)'}")
     ch = {k: v for k, v in score_change.items() if v == v}
-    rose = sorted(ch, key=ch.get, reverse=True)[:2]
-    fell = sorted(ch, key=ch.get)[:2]
+    rose = sorted(ch, key=ch.get)[:2]                 # 점수가 가장 많이 내린 = 겁이 커진 지표
+    fell = sorted(ch, key=ch.get, reverse=True)[:2]
     ps = [
         f"{label} 공포지수는 {first:.0f}점에서 시작해 {last:.0f}점('{b['name']}')으로 끝났고, 그 사이 {trend}. "
         f"평균은 {avg:.0f}점이에요.",
@@ -93,18 +94,18 @@ def period(label, days, kospi_ret, score_change):
 
 
 FAQ = [
-    ("국장 공포지수가 뭔가요?",
+    ("한국증시 공포지수가 뭔가요?",
      "코스피 시장에 겁이 얼마나 퍼져 있는지를 0부터 100까지 숫자 하나로 보여주는 지표예요. "
-     "100에 가까울수록 겁(공포)이 크고, 0에 가까울수록 욕심(탐욕)이 큰 상태예요."),
+     "0에 가까울수록 겁(공포)이 크고, 100에 가까울수록 욕심(탐욕)이 큰 상태예요. 미국 CNN 공포·탐욕 지수와 같은 방향이에요."),
     ("숫자가 높으면 좋은 건가요, 나쁜 건가요?",
-     "좋고 나쁨이 아니라 분위기를 재는 온도계예요. 높으면 사람들이 겁먹고 파는 중이고, "
-     "낮으면 너도나도 사려는 중이에요. 어느 쪽이든 극단일 때 내 판단을 한 번 더 돌아보는 용도로 써요."),
+     "좋고 나쁨이 아니라 분위기를 재는 온도계예요. 낮으면 사람들이 겁먹고 파는 중이고, "
+     "높으면 너도나도 사려는 중이에요. 어느 쪽이든 극단일 때 내 판단을 한 번 더 돌아보는 용도로 써요."),
     ("어떻게 계산하나요?",
      "시장 지표 {n}개를 각각 '지난 4년 중 오늘이 몇 번째로 겁나는 날인가'(백분위)로 바꾼 뒤, "
      "정해 둔 비중으로 평균을 내요. 계산식과 비중은 '지수 설명' 페이지에 모두 공개해 두었어요."),
     ("미국 CNN 공포·탐욕 지수와 뭐가 다른가요?",
-     "CNN 지수는 미국 시장 기준이고 0이 공포, 100이 탐욕이에요. 이 수치는 코스피 기준이고 이름 그대로 "
-     "'공포'를 재기 때문에 방향이 반대예요(100이 공포). 신용융자·예탁금·반대매매 같은 국내 수급 자료를 써요."),
+     "보는 법은 같아요. 둘 다 0이 공포, 100이 탐욕이고 구간(25·45·55·75)도 같아요. "
+     "다만 CNN 지수는 미국 시장 기준이고, 이 지수는 코스피 기준이라 신용융자·예탁금·반대매매 같은 국내 수급 자료를 써요."),
     ("언제 갱신되나요?",
      "평일 아침 8시, 낮 12시, 저녁 5시(한국 시간)에 자동으로 갱신돼요. 주말과 휴장일에는 마지막 거래일 값이 유지돼요."),
     ("겁이 클 때 사면 정말 오르나요?",

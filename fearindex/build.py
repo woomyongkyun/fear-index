@@ -14,6 +14,9 @@ WEEKDAYS = "월화수목금토일"
 
 def load():
     idx = pd.read_csv(DATA / "index.csv", index_col=0, parse_dates=True)
+    # 저장 자료는 100=공포. 화면은 CNN과 같은 방향(0=공포, 100=탐욕)으로 뒤집어 보여준다.
+    flip = ["value"] + [c for c in idx.columns if c.startswith("s_")]
+    idx[flip] = 100 - idx[flip]
     raw = pd.read_csv(DATA / "raw.csv", index_col=0, parse_dates=True)
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
     site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
@@ -43,7 +46,7 @@ def day_view(idx, raw, date):
                       "level": content.level(s), "color": band_of(min(s, 99.9))["color"],
                       "value": content.fmt_value(key, row[f"v_{key}"]),
                       "weight": f"{w[key] * 100:.1f}", "desc": desc})
-    comps.sort(key=lambda c: -c["score"])
+    comps.sort(key=lambda c: c["score"])
     up, down = content.drivers(scores)
     value = float(row["value"])
     return {
@@ -93,7 +96,7 @@ def build():
     (DIST / "archive").mkdir(parents=True)
     (DIST / "report").mkdir()
     shutil.copytree(STATIC, DIST / "static")
-    shutil.copy(DATA / "index.csv", DIST / "static" / "index.csv")
+    idx.round(3).to_csv(DIST / "static" / "index.csv")
 
     n_ind = int(idx.filter(like="s_").iloc[-1].notna().sum())
     faq = [(q, a.replace("{n}", str(n_ind))) for q, a in content.FAQ]
@@ -115,6 +118,14 @@ def build():
     half = idx["value"].iloc[-125:]
     stats = {"avg": round(half.mean()), "max": round(half.max()), "max_d": half.idxmax(),
              "min": round(half.min()), "min_d": half.idxmin()}
+    # CNN처럼 지난 값과 비교: 전일, 1주 전, 1개월 전, 1년 전
+    hist = []
+    for name, off in (("전일", None), ("1주 전", pd.DateOffset(weeks=1)),
+                      ("1개월 전", pd.DateOffset(months=1)), ("1년 전", pd.DateOffset(years=1))):
+        s = idx["value"].iloc[:-1] if off is None else idx["value"][idx.index <= today - off]
+        if len(s):
+            hv = float(s.iloc[-1])
+            hist.append({"name": name, "value": round(hv), "band": band_of(hv)})
     sc = idx.filter(like="s_").rename(columns=lambda c: c[2:])
     similar = compute.similar_days(sc, raw["close"].reindex(idx.index))
     for s in similar:
@@ -129,7 +140,7 @@ def build():
         flow = [{"name": n, "v": float(f[k]), "w": round(abs(f[k]) / mx * 100)}
                 for n, k in (("개인", "personal"), ("외국인", "foreign"), ("기관", "institution"))]
     timeline = art.timeline_svg([(f"{d:%Y-%m-%d}", float(v)) for d, v in half.items()])
-    render("index.html", "index.html", "", v=view, stats=stats, similar=similar, bstats=bstats,
+    render("index.html", "index.html", "", v=view, stats=stats, hist=hist, similar=similar, bstats=bstats,
            flow=flow, faq=faq,
            gauge=Markup(art.gauge_svg(view["value"])), timeline=Markup(timeline),
            character=Markup(art.character_html(view["band"]["key"], "")),

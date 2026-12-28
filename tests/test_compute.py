@@ -56,11 +56,11 @@ def test_weights_sum_to_one():
 
 
 def test_bands():
-    assert band_of(0)["key"] == "extreme_greed"
-    assert band_of(25)["key"] == "greed"
+    assert band_of(0)["key"] == "extreme_fear"
+    assert band_of(25)["key"] == "fear"
     assert band_of(50)["key"] == "calm"
-    assert band_of(74.9)["key"] == "fear"
-    assert band_of(100)["key"] == "extreme_fear"
+    assert band_of(74.9)["key"] == "greed"
+    assert band_of(100)["key"] == "extreme_greed"
 
 
 def test_indicators_on_falling_market_read_as_fear():
@@ -88,7 +88,7 @@ def test_parse_sise():
 
 def test_daily_text_mentions_value_and_band():
     scores = {k: 50.0 for k in KEYS}
-    scores["vix"] = 95.0
-    text = content.daily(pd.Timestamp("2026-11-13"), 69.1, 68.9, scores, 5290.53, -0.98)
-    assert "69점" in text[0] and "공포" in text[0] and "거의 같아요" in text[0]
+    scores["vix"] = 5.0                       # 화면 방향: 낮을수록 겁
+    text = content.daily(pd.Timestamp("2026-11-13"), 30.9, 31.1, scores, 5290.53, -0.98)
+    assert "31점" in text[0] and "공포" in text[0] and "거의 같아요" in text[0]
     assert "미국 VIX" in text[2]

@@ -48,11 +48,12 @@ KEYS = [i[0] for i in INDICATORS]
 
 # 하한, 상한, 영문 키, 이름, 색
 BANDS = [
-    (0, 25, "extreme_greed", "극탐욕", "#2f9e6e"),
-    (25, 45, "greed", "탐욕", "#8fbf5a"),
-    (45, 55, "calm", "평온", "#e3b93c"),
-    (55, 75, "fear", "공포", "#ee8f45"),
-    (75, 100.01, "extreme_fear", "극공포", "#dc5245"),
+    # CNN 공포·탐욕 지수와 같은 방향: 0에 가까울수록 공포, 100에 가까울수록 탐욕
+    (0, 25, "extreme_fear", "극공포", "#dc5245"),
+    (25, 45, "fear", "공포", "#ee8f45"),
+    (45, 55, "calm", "중립", "#e3b93c"),
+    (55, 75, "greed", "탐욕", "#8fbf5a"),
+    (75, 100.01, "extreme_greed", "극탐욕", "#2f9e6e"),
 ]
 
 
@@ -60,4 +61,4 @@ def band_of(value: float):
     for lo, hi, key, name, color in BANDS:
         if lo <= value < hi:
             return {"lo": lo, "hi": min(hi, 100), "key": key, "name": name, "color": color}
-    return {"lo": 75, "hi": 100, "key": "extreme_fear", "name": "극공포", "color": "#dc5245"}
+    return {"lo": 75, "hi": 100, "key": "extreme_greed", "name": "극탐욕", "color": "#2f9e6e"}

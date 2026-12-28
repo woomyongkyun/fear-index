@@ -35,12 +35,19 @@ main{max-width:860px;margin:0 auto;padding:16px}
 .today-fig svg,.today-fig img,.report-head>svg,.report-head>img{max-width:100%;height:auto;flex:none}
 .today-gauge{text-align:center}
 .gauge{width:100%;max-width:400px}
-.gauge .gl{font-size:12px;fill:var(--sub);dominant-baseline:middle}
+.gauge .gl{font-size:13px;fill:var(--sub);dominant-baseline:middle}
+.gauge .gl.on{fill:var(--ink);font-weight:700}
+.gauge .gt{font-size:11px;fill:var(--sub);text-anchor:middle}
+.gauge .tk{stroke:var(--sub);stroke-width:2}
 .gauge .gv{font-size:64px;text-anchor:middle}
 .gauge .needle{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .gauge .hub{fill:var(--ink)}
 .today-band{font:400 22px "Jua",sans-serif;margin:4px 0}
 .today-delta{margin:0 0 6px}
+.hist{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0;margin:8px auto 10px;max-width:400px}
+.hist li{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--sub)}
+.hist b{color:#fff;border-radius:999px;min-width:38px;padding:2px 8px;font-size:15px}
+.hist em{font-style:normal;color:var(--ink)}
 .stamp{margin:0}.late{color:var(--buy)}
 .h-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .h-row a{font-size:14px;color:var(--accent)}
