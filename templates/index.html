@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}코스피 공포수치 {{ v.round }} ({{ v.band.name }}) · {{ site.name }}{% endblock %}
-{% block desc %}{{ v.label }} 코스피 공포수치는 {{ v.round }}점, {{ v.band.name }} 구간이에요. 시장 지표 {{ n_ind }}개로 계산해 평일 하루 세 번 자동 갱신해요.{% endblock %}
+{% block title %}코스피 공포지수 {{ v.round }} ({{ v.band.name }}) · {{ site.name }}{% endblock %}
+{% block desc %}{{ v.label }} 코스피 공포지수는 {{ v.round }}점, {{ v.band.name }} 구간이에요. 시장 지표 {{ n_ind }}개로 계산해 평일 하루 세 번 자동 갱신해요.{% endblock %}
 {% block head %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faq %}{"@type":"Question","name":{{ q | tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a | tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
 {% endblock %}
@@ -49,7 +49,7 @@
 
 <section class="card">
   <h2>같은 구간이었던 과거에는</h2>
-  <p>지난 {{ bstats.years }}년 동안 공포수치가 오늘처럼 '{{ bstats.band.name }}'({{ bstats.band.lo }}~{{ bstats.band.hi }}) 구간이었던 날은 {{ bstats.n60 }}일이에요.</p>
+  <p>지난 {{ bstats.years }}년 동안 공포지수가 오늘처럼 '{{ bstats.band.name }}'({{ bstats.band.lo }}~{{ bstats.band.hi }}) 구간이었던 날은 {{ bstats.n60 }}일이에요.</p>
   <div class="stat-row">
     <div><b>{{ bstats.avg20 | signed }}%</b><span>1개월 뒤 코스피 평균<br>(아무 날이나 샀다면 {{ bstats.base20 | signed }}%)</span></div>
     <div><b>{{ bstats.avg60 | signed }}%</b><span>3개월 뒤 코스피 평균<br>(아무 날이나 샀다면 {{ bstats.base60 | signed }}%)</span></div>

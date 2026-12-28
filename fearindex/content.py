@@ -57,7 +57,7 @@ def daily(date, value, prev, scores, kospi, kospi_chg):
     move = ("전 거래일과 거의 같아요" if abs(d) < 0.5 else
             f"전 거래일보다 {abs(d):.0f}점 {'올라 겁이 커졌어요' if d > 0 else '내려 겁이 누그러졌어요'}")
     return [
-        f"{date.month}월 {date.day}일 동네 아줌마 공포수치는 {value:.0f}점, '{b['name']}' 구간이에요. {move}.",
+        f"{date.month}월 {date.day}일 국장 공포지수는 {value:.0f}점, '{b['name']}' 구간이에요. {move}.",
         f"이날 코스피는 {kospi:,.2f}로 마감해 하루 사이 {kospi_chg:+.2f}% 움직였어요.",
         f"수치를 끌어올린 쪽은 {join(up)}{_josa(up[-1], '이었고', '였고')}, "
         f"{join(down)}{_josa(down[-1], '은', '는')} 비교적 잔잔했어요.",
@@ -79,7 +79,7 @@ def period(label, days, kospi_ret, score_change):
     rose = sorted(ch, key=ch.get, reverse=True)[:2]
     fell = sorted(ch, key=ch.get)[:2]
     ps = [
-        f"{label} 공포수치는 {first:.0f}점에서 시작해 {last:.0f}점('{b['name']}')으로 끝났고, 그 사이 {trend}. "
+        f"{label} 공포지수는 {first:.0f}점에서 시작해 {last:.0f}점('{b['name']}')으로 끝났고, 그 사이 {trend}. "
         f"평균은 {avg:.0f}점이에요.",
         f"가장 겁이 컸던 날은 {hi[0].month}월 {hi[0].day}일({hi[1]:.0f}점), "
         f"가장 들떴던 날은 {lo[0].month}월 {lo[0].day}일({lo[1]:.0f}점)이에요.",
@@ -93,7 +93,7 @@ def period(label, days, kospi_ret, score_change):
 
 
 FAQ = [
-    ("동네 아줌마 공포수치가 뭔가요?",
+    ("국장 공포지수가 뭔가요?",
      "코스피 시장에 겁이 얼마나 퍼져 있는지를 0부터 100까지 숫자 하나로 보여주는 지표예요. "
      "100에 가까울수록 겁(공포)이 크고, 0에 가까울수록 욕심(탐욕)이 큰 상태예요."),
     ("숫자가 높으면 좋은 건가요, 나쁜 건가요?",

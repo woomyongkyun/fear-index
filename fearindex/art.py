@@ -90,7 +90,7 @@ def gauge_svg(value: float) -> str:
                     f'text-anchor="{anchor}">{name}</text>')
     nx, ny = _pt(cx, cy, r - 30, value)
     b = band_of(value)
-    return f'''<svg viewBox="-40 -14 400 200" class="gauge" role="img" aria-label="공포수치 {value:.0f}, {b["name"]}" xmlns="http://www.w3.org/2000/svg">
+    return f'''<svg viewBox="-40 -14 400 200" class="gauge" role="img" aria-label="공포지수 {value:.0f}, {b["name"]}" xmlns="http://www.w3.org/2000/svg">
 <g fill="none" stroke-width="22" stroke-linecap="butt">{"".join(arcs)}</g>
 <line x1="{cx}" y1="{cy}" x2="{nx:.1f}" y2="{ny:.1f}" class="needle"/><circle cx="{cx}" cy="{cy}" r="9" class="hub"/>
 <text x="{cx}" y="{cy - 34}" class="gv" fill="{b["color"]}">{value:.0f}</text>
@@ -121,5 +121,5 @@ def timeline_svg(points, w=720, h=240) -> str:
             seen = m
     line = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, (_d, v) in enumerate(points))
     lx, ly = X(n - 1), Y(points[-1][1])
-    return f'''<svg viewBox="0 0 {w} {h}" class="timeline" role="img" aria-label="공포수치 추이 그래프" xmlns="http://www.w3.org/2000/svg">
+    return f'''<svg viewBox="0 0 {w} {h}" class="timeline" role="img" aria-label="공포지수 추이 그래프" xmlns="http://www.w3.org/2000/svg">
 {bands}{grid}{months}<polyline points="{line}" class="tl"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="5" class="dot"/></svg>'''

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}{{ v.iso }} 코스피 공포수치 {{ v.round }} ({{ v.band.name }}) · {{ site.name }}{% endblock %}
+{% block title %}{{ v.iso }} 코스피 공포지수 {{ v.round }} ({{ v.band.name }}) · {{ site.name }}{% endblock %}
 {% block desc %}{{ v.text[0] }} {{ v.text[1] }}{% endblock %}
 {% block main %}
 <p class="crumb"><a href="{{ root }}index.html">오늘</a> › <a href="index.html">지난 기록</a> › {{ v.iso }}</p>
 <section class="card today small">
   <div class="today-fig">{{ character }}</div>
   <div class="today-gauge">
-    <h1>{{ v.label }} 공포수치</h1>
+    <h1>{{ v.label }} 공포지수</h1>
     {{ gauge }}
     <p class="today-band" style="color:{{ v.band.color }}">{{ v.band.name }} · {{ v.mood[0] }}</p>
   </div>

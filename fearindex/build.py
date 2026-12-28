@@ -71,7 +71,7 @@ def period_reports(idx, raw, freq, label_fn, slug_fn):
         ret = (close[g.index[-1]] / base - 1) * 100
         change = (sc.loc[g.index[-1]] - sc.loc[g.index[0]]).rename(lambda c: c[2:]).to_dict()
         label = label_fn(g.index[0], g.index[-1])
-        out.append({"slug": slug_fn(g.index[0]), "title": f"{label} 공포수치 리포트", "label": label,
+        out.append({"slug": slug_fn(g.index[0]), "title": f"{label} 공포지수 리포트", "label": label,
                     "start": g.index[0], "end": g.index[-1], "last": float(g["value"].iloc[-1]),
                     "avg": float(g["value"].mean()), "band": band_of(float(g["value"].iloc[-1])),
                     "kospi_ret": float(ret), "text": content.period(label, days, float(ret), change),
