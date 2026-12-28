@@ -1,4 +1,4 @@
-"""CNN 공포·탐욕 지수와 아줌마 지수(ajummaindex.kr)를 읽어 텔레그램으로 보낸다.
+"""CNN 공포·탐욕 지수와 국장 공포지수(ajummaindex.kr)를 읽어 텔레그램으로 보낸다.
 
 환경 변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 가 있어야 보낸다.
 python notify_telegram.py --dry-run  보내지 않고 메시지만 출력
@@ -56,12 +56,12 @@ def message():
     try:
         a = ajumma()
         d = a["delta"]
-        lines.append(f"🇰🇷 아줌마 지수 {a['value']:.0f} ({a['band']})")
+        lines.append(f"🇰🇷 국장 공포지수 {a['value']:.0f} ({a['band']})")
         lines.append(f"    {a['date'][5:].replace('-', '/')} {a['updated']} 기준"
                      + (f" · 전일 대비 {d:+.1f}" if d is not None else "")
                     )
     except Exception as e:  # noqa: BLE001
-        lines.append(f"🇰🇷 아줌마 지수: 읽기 실패 ({type(e).__name__})")
+        lines.append(f"🇰🇷 국장 공포지수: 읽기 실패 ({type(e).__name__})")
     return "\n".join(lines)
 
 
