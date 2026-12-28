@@ -143,7 +143,6 @@ def build():
     render("index.html", "index.html", "", v=view, stats=stats, hist=hist, similar=similar, bstats=bstats,
            flow=flow, faq=faq,
            gauge=Markup(art.gauge_svg(view["value"])), timeline=Markup(timeline),
-           character=Markup(art.character_html(view["band"]["key"], "")),
            recent=[day_brief(idx, d) for d in idx.index[-8:-1][::-1]])
 
     # ── 날짜별 기록 ──
@@ -152,7 +151,6 @@ def build():
         dv = day_view(idx, raw, d)
         render("day.html", f"archive/{dv['iso']}.html", "../", v=dv,
                gauge=Markup(art.gauge_svg(dv["value"])),
-               character=Markup(art.character_html(dv["band"]["key"], "../", 150)),
                prev_day=f"{dates[i - 1]:%Y-%m-%d}" if i else None,
                next_day=f"{dates[i + 1]:%Y-%m-%d}" if i + 1 < len(dates) else None)
     months = []
@@ -169,8 +167,7 @@ def build():
                              lambda a: f"monthly-{a:%Y-%m}")
     for r in weekly + monthly:
         render("report.html", f"report/{r['slug']}.html", "../", r=r,
-               timeline=Markup(art.timeline_svg(r["points"])),
-               character=Markup(art.character_html(r["band"]["key"], "../", 130)))
+               timeline=Markup(art.timeline_svg(r["points"])))
     render("reports.html", "report/index.html", "../", weekly=weekly[:26], monthly=monthly)
 
     # ── 고정 페이지 ──
@@ -179,8 +176,7 @@ def build():
               "dir": "클수록 공포" if i[4] > 0 else "작을수록 공포"}
              for i in INDICATORS if i[0] in w.index]
     render("about.html", "about.html", "", table=table, faq=faq,
-           first=f"{idx.index[0]:%Y년 %m월}", days=len(idx),
-           character=Markup(art.character_html("calm", "", 150)))
+           first=f"{idx.index[0]:%Y년 %m월}", days=len(idx))
     render("privacy.html", "privacy.html", "")
 
     # ── 검색엔진용 파일 ──

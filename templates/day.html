@@ -3,17 +3,16 @@
 {% block desc %}{{ v.text[0] }} {{ v.text[1] }}{% endblock %}
 {% block main %}
 <p class="crumb"><a href="{{ root }}index.html">오늘</a> › <a href="index.html">지난 기록</a> › {{ v.iso }}</p>
-<section class="card today small">
-  <div class="today-fig">{{ character }}</div>
+<section class="card today">
   <div class="today-gauge">
-    <h1>{{ v.label }} 공포지수</h1>
     {{ gauge }}
-    <p class="today-band" style="color:{{ v.band.color }}">{{ v.band.name }} · {{ v.mood[0] }}</p>
+    <p class="today-band" style="color:{{ v.band.color }}">{{ v.band.name }} — {{ v.mood[0] }}</p>
   </div>
-</section>
-<section class="card">
-  <h2>그날 정리</h2>
-  {% for p in v.text %}<p>{{ p }}</p>{% endfor %}
+  <div class="today-side">
+    <p class="sub">지난 기록</p>
+    <h1>{{ v.label }} 공포지수 {{ v.round }}, {{ v.band.name }}</h1>
+    {% for p in v.text %}<p>{{ p }}</p>{% endfor %}
+  </div>
 </section>
 <section class="card">
   <h2>근거 숫자 — 지표 {{ v.n }}개</h2>

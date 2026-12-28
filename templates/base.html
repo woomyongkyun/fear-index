@@ -15,9 +15,8 @@
 {% if site.google_verify %}<meta name="google-site-verification" content="{{ site.google_verify }}">{% endif %}
 {% if site.naver_verify %}<meta name="naver-site-verification" content="{{ site.naver_verify }}">{% endif %}
 <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{{ root }}static/style.css">
 {% if site.ga_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.ga_id }}',{anonymize_ip:true});</script>{% endif %}
@@ -25,9 +24,12 @@
 {% block head %}{% endblock %}
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="{{ root }}index.html"><span class="brand-dot"></span>{{ site.name }}</a>
-  <nav>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="{{ root }}index.html">{{ site.name }}</a>
+    <span class="mast-sub">코스피 공포·탐욕 지표</span>
+  </div>
+  <nav class="nav">
     <a href="{{ root }}index.html">오늘</a>
     <a href="{{ root }}archive/index.html">지난 기록</a>
     <a href="{{ root }}report/index.html">리포트</a>

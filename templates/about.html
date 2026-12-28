@@ -4,14 +4,9 @@
 {% block main %}
 <h1 class="page-title">지수 설명</h1>
 <section class="card">
-  <div class="report-head">
-    <div>
-      <h2>무엇을 재나요</h2>
-      <p>{{ site.name }}는 한국 주식시장(코스피)에 공포가 얼마나 퍼져 있는지를 0부터 100까지로 나타낸 지표예요. 시장 지표들을 모아 숫자 하나로 바꿨어요.</p>
-      <p><b>0에 가까울수록 공포, 100에 가까울수록 탐욕</b>이에요. 미국 CNN 공포·탐욕 지수와 같은 방향, 같은 구간으로 읽으면 돼요.</p>
-    </div>
-    {{ character }}
-  </div>
+  <h2>무엇을 재나요</h2>
+  <p>{{ site.name }}는 한국 주식시장(코스피)에 공포가 얼마나 퍼져 있는지를 0부터 100까지로 나타낸 지표예요. 시장 지표들을 모아 숫자 하나로 바꿨어요.</p>
+  <p><b>0에 가까울수록 공포, 100에 가까울수록 탐욕</b>이에요. 미국 CNN 공포·탐욕 지수와 같은 방향, 같은 구간으로 읽으면 돼요.</p>
 </section>
 <section class="card">
   <h2>계산 방법</h2>
@@ -44,6 +39,5 @@
   <h2>만든 사람·문의</h2>
   <p>{{ site.name }}는 개인이 운영하는 사이트예요. 수집, 계산, 글 작성이 모두 자동으로 이루어져요.</p>
   {% if site.contact_email %}<p>문의: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
-  <p>'복순 여사'는 가상의 캐릭터이며 실제 인물이나 특정 집단과 관계가 없어요.</p>
 </section>
 {% endblock %}
